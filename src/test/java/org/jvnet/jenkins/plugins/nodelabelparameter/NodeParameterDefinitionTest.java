@@ -113,6 +113,15 @@ class NodeParameterDefinitionTest {
     }
 
     @Test
+    void sortsMixedCaseNodesAndKeepsControllerFirst() {
+        List<String> allowed = new ArrayList<>(List.of("Zulu", "fast", "built-in", "Fast", "alpha"));
+        NodeParameterDefinition parameter = new NodeParameterDefinition(
+                "node", "", new ArrayList<>(), allowed, "triggerIfResult", new AllNodeEligibility());
+
+        assertThat(parameter.getAllowedNodesOrAll(), is(List.of("built-in", "alpha", "Fast", "fast", "Zulu")));
+    }
+
+    @Test
     void testGetAllowedNodesOrAll() {
         String name = "name";
         String description = "description";
