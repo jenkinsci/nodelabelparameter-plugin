@@ -218,7 +218,8 @@ public class NodeParameterDefinition extends SimpleParameterDefinition
 
         @Override
         public int compare(String o1, String o2) {
-            return o1.compareTo(o2);
+            int byName = o1.compareToIgnoreCase(o2);
+            return byName != 0 ? byName : o1.compareTo(o2);
         }
     }
 
