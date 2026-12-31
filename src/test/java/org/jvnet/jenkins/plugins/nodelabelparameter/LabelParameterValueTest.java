@@ -58,6 +58,20 @@ class LabelParameterValueTest {
     }
 
     @Test
+    void getValueReturnsTheTrimmedLabelExpression() {
+        var value = new LabelParameterValue("LABEL", " linux && x64 ", false, new AllNodeEligibility());
+        assertThat(value.getValue(), is("linux && x64"));
+    }
+
+    @Test
+    void getValueReturnsTheCurrentNodeWithoutConsumingTheNextOne() {
+        String current = agent.getNodeName();
+        var value = new NodeParameterValue("NODE", List.of(current, "next-node"), new AllNodeEligibility());
+        assertThat(value.getValue(), is(current));
+        assertThat(value.getNextLabels(), is(List.of("next-node")));
+    }
+
+    @Test
     void testEqualsContract() {
         EqualsVerifier.forClass(LabelParameterValue.class)
                 .usingGetClass()

@@ -104,12 +104,7 @@ class NodeParameterDefinitionTest {
         assertThat(parameterValue.getName(), is(name));
         assertThat(parameterValue.getDescription(), is(description));
 
-        // Unexpected that myValue is not returned by parameterValue.getValue()
-        // Seems to be a bug in the NodeParameterDefinition implementation
-        // NodeParameterDefinition declares a private field 'label' that receives
-        // the value instead of it being stored in LabelParameterValue.label but
-        // does not override the LabelParameterValue implementation of getValue().
-        assertThat(parameterValue.getValue(), is(nullValue()));
+        assertThat(parameterValue.getValue(), is(myValue));
     }
 
     @Test
