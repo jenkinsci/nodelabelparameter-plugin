@@ -158,6 +158,12 @@ public class LabelParameterValue extends ParameterValue {
         return Collections.unmodifiableList(nextLabels == null ? new ArrayList<>() : nextLabels);
     }
 
+    /** Expose the current label or node to Pipeline's params map. */
+    @Override
+    public String getValue() {
+        return getLabel();
+    }
+
     /** Exposes the name/value as an environment variable. */
     @Override
     public void buildEnvironment(Run<?, ?> build, EnvVars env) {
